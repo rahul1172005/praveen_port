@@ -1361,27 +1361,37 @@ img {
 /* ===================================================================
    RESPONSIVE
    =================================================================== */
+/* ===================================================================
+   RESPONSIVE — TABLET (max 1024px)
+   =================================================================== */
 @media (max-width: 1024px) {
+
+  /* About bento: collapse 12-col to 2-col */
   .about-bento {
     grid-template-columns: 1fr 1fr;
   }
 
   .ab-card--intro {
     grid-column: 1 / -1;
+    grid-row: auto;
   }
 
   .ab-card--stat {
     grid-column: span 1;
+    grid-row: auto;
   }
 
   .ab-card--tags {
     grid-column: 1 / -1;
+    grid-row: auto;
   }
 
   .ab-card--location {
     grid-column: 1 / -1;
+    grid-row: auto;
   }
 
+  /* Projects: single column */
   .projects-bento {
     grid-template-columns: 1fr;
   }
@@ -1394,13 +1404,35 @@ img {
 
   .pb-card--wide {
     flex-direction: column;
+    align-items: flex-start;
   }
 
+  .pb-card--wide .pb-bottom {
+    margin-left: 0;
+  }
+
+  /* Skills: stack intro + grid */
   .skills-bento {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 40px;
   }
 
+  .sk-intro {
+    padding-right: 0;
+  }
+
+  /* Experience: stack title + list */
+  .exp-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .exp-title {
+    position: static;
+    margin-bottom: 8px;
+  }
+
+  /* Achievements: 2-col */
   .ach-bento {
     grid-template-columns: 1fr 1fr;
   }
@@ -1417,61 +1449,269 @@ img {
     grid-column: 1 / -1;
   }
 
-  .exp-layout {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-
-  .exp-title {
-    position: static;
-  }
-
+  /* Contact */
   .contact-layout {
     grid-template-columns: 1fr;
-    gap: 56px;
+    gap: 52px;
   }
 }
 
+/* ===================================================================
+   RESPONSIVE — MOBILE (max 768px)
+   =================================================================== */
 @media (max-width: 768px) {
-  .navbar {
-    padding: 18px 24px;
-  }
 
-  .nav-links {
-    display: none;
-  }
-
-  .hero {
-    padding: 130px 24px 100px;
-  }
-
-  .hero-body {
-    flex-direction: column;
-    gap: 48px;
-  }
-
-  .hero-bento {
-    width: 100%;
-  }
-
-  .hero-scroll-hint {
-    left: 24px;
-  }
-
+  /* --- GLOBAL --- */
   .section {
-    padding: 90px 0;
+    padding: 80px 0;
   }
 
   .container {
     width: 94%;
   }
 
-  .sk-grid {
-    grid-template-columns: 1fr;
+  .sec-label {
+    margin-bottom: 36px;
+    font-size: 0.62rem;
   }
 
+  /* --- NAVBAR --- */
+  .navbar {
+    padding: 16px 20px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-logo {
+    font-size: 1.2rem;
+  }
+
+  /* --- HERO --- */
+  .hero {
+    padding: 110px 20px 90px;
+    min-height: 100svh;
+  }
+
+  .hero-top-label {
+    margin-bottom: 28px;
+    font-size: 0.6rem;
+  }
+
+  .hero-body {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .hero-hl {
+    font-size: clamp(3.2rem, 18vw, 5.5rem);
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+  }
+
+  .hl-row--indent {
+    padding-left: 8%;
+  }
+
+  .hl-outline {
+    -webkit-text-stroke: 1.5px rgba(250, 250, 250, 0.8);
+  }
+
+  .hero-meta {
+    gap: 24px;
+    max-width: 100%;
+  }
+
+  .hero-desc {
+    font-size: 0.9rem;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    padding: 11px 22px;
+    font-size: 0.68rem;
+  }
+
+  /* Hero bento: full width, rearranged */
+  .hero-bento {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* Image card: portrait but shorter on mobile */
+  .hb-card--img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hb-stat-num {
+    font-size: 2.2rem;
+  }
+
+  .hb-card--stat {
+    padding: 18px 16px;
+  }
+
+  /* Scroll hint: hide on mobile to avoid overflow */
+  .hero-scroll-hint {
+    display: none;
+  }
+
+  /* --- TICKER --- */
+  .ticker-item {
+    font-size: 0.85rem;
+  }
+
+  /* --- ABOUT BENTO --- */
+  .about-bento {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .ab-card--intro,
+  .ab-card--stat,
+  .ab-card--tags,
+  .ab-card--location {
+    grid-column: 1;
+  }
+
+  .ab-card--intro {
+    padding: 36px 28px;
+  }
+
+  .ab-headline {
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+  }
+
+  .ab-body {
+    font-size: 0.88rem;
+  }
+
+  .ab-card--stat {
+    padding: 28px 24px;
+  }
+
+  .ab-big-num {
+    font-size: 3rem;
+  }
+
+  .ab-loc-val {
+    font-size: 1.4rem;
+  }
+
+  /* Fix stat card grid-column resets */
+  .ab-card--stat:first-of-type {
+    grid-column: 1;
+  }
+
+  .ab-card--stat:last-of-type {
+    grid-column: 1;
+  }
+
+  /* --- PROJECTS BENTO --- */
+  .projects-bento {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pb-card--large,
+  .pb-card--small,
+  .pb-card--wide {
+    grid-column: 1;
+  }
+
+  .pb-card {
+    padding: 30px 24px;
+    gap: 12px;
+  }
+
+  .pb-card--wide {
+    flex-direction: column;
+  }
+
+  .pb-card--wide .pb-bottom {
+    margin-left: 0;
+  }
+
+  .pb-name {
+    font-size: clamp(1.4rem, 6vw, 2rem);
+  }
+
+  /* --- SKILLS BENTO --- */
+  .skills-bento {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .sk-intro {
+    padding-right: 0;
+  }
+
+  .sk-headline {
+    font-size: clamp(2.4rem, 10vw, 3.8rem);
+    margin-bottom: 16px;
+  }
+
+  .sk-sub {
+    font-size: 0.88rem;
+  }
+
+  .sk-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .sk-card {
+    padding: 22px 24px;
+  }
+
+  .sk-name {
+    font-size: 1.3rem;
+  }
+
+  /* --- EXPERIENCE --- */
+  .exp-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .exp-title {
+    position: static;
+    font-size: clamp(2.2rem, 9vw, 3.5rem);
+    margin-bottom: 8px;
+  }
+
+  .exp-item {
+    padding: 30px 0;
+    gap: 20px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Remove hover indent on mobile (touch) */
+  .exp-item:hover {
+    padding-left: 0;
+  }
+
+  .exp-role {
+    font-size: clamp(1.4rem, 6vw, 2rem);
+  }
+
+  .exp-num {
+    padding-top: 0;
+  }
+
+  /* --- ACHIEVEMENTS BENTO --- */
   .ach-bento {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .ach-card--feat,
@@ -1480,8 +1720,190 @@ img {
     grid-column: 1;
   }
 
+  .ach-card {
+    padding: 32px 28px;
+    gap: 12px;
+  }
+
+  .ach-roman {
+    font-size: 3.5rem;
+  }
+
+  .ach-title {
+    font-size: 1.3rem;
+  }
+
+  .ach-desc {
+    font-size: 0.85rem;
+  }
+
+  /* --- CONTACT --- */
+  .contact-section {
+    padding: 100px 0;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .contact-hl {
+    font-size: clamp(2.8rem, 12vw, 5rem);
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+  }
+
+  .contact-outline {
+    -webkit-text-stroke: 1.5px rgba(250, 250, 250, 0.4);
+  }
+
+  .contact-email-btn {
+    font-size: clamp(0.9rem, 4vw, 1.2rem);
+  }
+
+  .contact-info-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .ci-block {
+    padding: 16px;
+  }
+
+  .ci-val {
+    font-size: 0.88rem;
+  }
+
+  .contact-links {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  /* --- FOOTER --- */
+  .footer {
+    padding: 36px 0;
+  }
+
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
+    gap: 16px;
+    width: 94%;
+  }
+
+  .footer-logo {
+    font-size: 1rem;
+  }
+
+  .footer-copy {
+    font-size: 0.6rem;
+  }
+
+  .footer-links {
+    gap: 20px;
+  }
+
+  .footer-links a {
+    font-size: 0.62rem;
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE — SMALL MOBILE (max 480px)
+   =================================================================== */
+@media (max-width: 480px) {
+
+  /* Hero */
+  .hero {
+    padding: 100px 16px 80px;
+  }
+
+  .hero-hl {
+    font-size: clamp(2.8rem, 20vw, 4.5rem);
+    letter-spacing: -1.5px;
+  }
+
+  .hl-row--indent {
+    padding-left: 5%;
+  }
+
+  .hero-bento {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hb-card--img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .hb-card--wide {
+    display: none;
+  }
+
+  /* simplify hero on very small screens */
+
+  /* Buttons */
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    padding: 10px 18px;
+    font-size: 0.64rem;
+  }
+
+  /* About */
+  .ab-headline {
+    font-size: clamp(1.6rem, 9vw, 2.2rem);
+  }
+
+  .ab-card--intro {
+    padding: 28px 20px;
+  }
+
+  /* Projects */
+  .pb-card {
+    padding: 24px 20px;
+  }
+
+  .pb-name {
+    font-size: clamp(1.3rem, 7vw, 1.8rem);
+  }
+
+  /* Skills */
+  .sk-name {
+    font-size: 1.2rem;
+  }
+
+  .sk-card {
+    padding: 18px 20px;
+  }
+
+  /* Achievements */
+  .ach-card {
+    padding: 28px 22px;
+  }
+
+  /* Contact */
+  .contact-section {
+    padding: 80px 0;
+  }
+
+  .contact-hl {
+    font-size: clamp(2.4rem, 13vw, 4rem);
+    letter-spacing: -1.5px;
+  }
+
+  .contact-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Section spacing */
+  .section {
+    padding: 64px 0;
+  }
+
+  .container {
+    width: 92%;
   }
 }

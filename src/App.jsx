@@ -35,82 +35,99 @@ const Navbar = () => {
 /* =========================================================
    HERO
    ========================================================= */
-const Hero = () => (
-  <section className="hero" id="hero">
-    <div className="hero-bg-grid" />
-    <div className="hero-glow" />
+const Hero = () => {
+  const [isMobile, setIsMobile] = useState(false);
 
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
 
+    handleResize(); // run once on mount
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
-    <div className="hero-body">
-      <div className="hero-left">
-        <h1 className="hero-hl">
-          <span className="hl-row">
-            <span className="hl-outline">BUILD</span>
-            <span className="hl-fill">&nbsp;ING</span>
-          </span>
-          <span className="hl-row hl-row--indent">
-            <span className="hl-fill">DIGI</span>
-            <span className="hl-orange">TAL</span>
-          </span>
-          <span className="hl-row">
-            <span className="hl-outline">EXPERI</span>
-            <span className="hl-fill">ENCE</span>
-          </span>
-        </h1>
+  return (
+    <section className="hero" id="hero">
+      <div className="hero-bg-grid" />
+      <div className="hero-glow" />
 
-        <div className="hero-meta">
-          <p className="hero-desc">
-            Software Engineer crafting high-performance,<br />
-            scalable systems with visual precision.
-          </p>
-          <div className="hero-actions">
-            <a href="#projects" className="btn-primary">
-              View Work <span className="arr">&#x2192;</span>
-            </a>
-            <a href="#contact" className="btn-outline">
-              Let's Talk
-            </a>
+      <div className="hero-body">
+        <div className="hero-left">
+          <h1 className="hero-hl">
+            <span className="hl-row">
+              <span className="hl-outline">BUILD</span>
+              <span className="hl-fill">&nbsp;ING</span>
+            </span>
+            <span className="hl-row hl-row--indent">
+              <span className="hl-fill">DIGI</span>
+              <span className="hl-orange">TAL</span>
+            </span>
+            <span className="hl-row">
+              <span className="hl-outline">EXPERI</span>
+              <span className="hl-fill">ENCE</span>
+            </span>
+          </h1>
+
+          <div className="hero-meta">
+            <p className="hero-desc">
+              Software Engineer crafting high-performance,<br />
+              scalable systems with visual precision.
+            </p>
+            <div className="hero-actions">
+              <a href="#projects" className="btn-primary">
+                View Work <span className="arr">&#x2192;</span>
+              </a>
+              <a href="#contact" className="btn-outline">
+                Let's Talk
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Mini bento in hero */}
+        <div className="hero-bento">
+          <div className="hb-card hb-card--img">
+            <img
+              src="/raghu.png"
+              alt="Raghunandhan"
+              style={{
+                transform: isMobile
+                  ? 'scale(1.1) translateX(0px) translateY(30px)'
+                  : 'scale(1.5) translateX(0px) translateY(50px)',
+                transformOrigin: 'center bottom',
+                transition: 'transform 0.4s ease'
+              }}
+            />
+            <div className="hb-img-tag">RAGHUNANDHAN — SWE</div>
+          </div>
+
+          <div className="hb-card hb-card--stat">
+            <span className="hb-stat-num">6+</span>
+            <span className="hb-stat-label">Years Experience</span>
+          </div>
+
+          <div className="hb-card hb-card--stat hb-card--orange">
+            <span className="hb-stat-num">40+</span>
+            <span className="hb-stat-label">Projects Shipped</span>
+          </div>
+
+          <div className="hb-card hb-card--wide">
+            <span className="hb-tag-line">
+              Full Stack · AI · WebGL · Cloud
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Mini bento in hero */}
-      <div className="hero-bento">
-        <div className="hb-card hb-card--img">
-          <img
-            src="/raghu.png"
-            alt="Raghunandhan"
-            style={{
-              transform: 'scale(1.5) translateX(0px) translateY(50px)',
-              transformOrigin: 'center bottom',
-            }}
-          />
-          <div className="hb-img-tag">RAGHUNANDHAN — SWE</div>
-        </div>
-
-        <div className="hb-card hb-card--stat">
-          <span className="hb-stat-num">6+</span>
-          <span className="hb-stat-label">Years Experience</span>
-        </div>
-
-        <div className="hb-card hb-card--stat hb-card--orange">
-          <span className="hb-stat-num">40+</span>
-          <span className="hb-stat-label">Projects Shipped</span>
-        </div>
-
-        <div className="hb-card hb-card--wide">
-          <span className="hb-tag-line">Full Stack &nbsp;·&nbsp; AI &nbsp;·&nbsp; WebGL &nbsp;·&nbsp; Cloud</span>
-        </div>
+      <div className="hero-scroll-hint">
+        <div className="scroll-bar" />
+        <span>SCROLL</span>
       </div>
-    </div>
-
-    <div className="hero-scroll-hint">
-      <div className="scroll-bar" />
-      <span>SCROLL</span>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 /* =========================================================
    TICKER
