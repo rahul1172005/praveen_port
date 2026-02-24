@@ -16,7 +16,7 @@ const Navbar = () => {
   return (
     <nav className={`navbar${scrolled ? ' navbar--scrolled' : ''}`}>
       <div className="nav-logo">
-        RG<span className="logo-dot">.</span>
+        PR<span className="logo-dot">.</span>
       </div>
       <div className="nav-links">
         <a href="#about">About</a>
@@ -25,7 +25,7 @@ const Navbar = () => {
         <a href="#experience">XP</a>
         <a href="#contact">Contact</a>
       </div>
-      <a href="mailto:hello@raghu.dev" className="nav-cta">
+      <a href="mailto:hello@praveen.dev" className="nav-cta">
         Hire Me
       </a>
     </nav>
@@ -62,7 +62,7 @@ const Hero = () => {
             </span>
             <span className="hl-row hl-row--indent">
               <span className="hl-fill">DIGI</span>
-              <span className="hl-orange">TAL</span>
+              <span className="hl-lime">TAL</span>
             </span>
             <span className="hl-row">
               <span className="hl-outline">EXPERI</span>
@@ -90,17 +90,17 @@ const Hero = () => {
         <div className="hero-bento">
           <div className="hb-card hb-card--img">
             <img
-              src="/raghu.png"
-              alt="Raghunandhan"
+              src="/pic112.png"
+              alt="PRAVEEN"
               style={{
                 transform: isMobile
-                  ? 'scale(1.1) translateX(0px) translateY(30px)'
-                  : 'scale(1.5) translateX(0px) translateY(50px)',
+                  ? 'scale(1.55) translateX(0px) translateY(80px)'
+                  : 'scale(1.3) translateX(0px) translateY(50px)',
                 transformOrigin: 'center bottom',
                 transition: 'transform 0.4s ease'
               }}
             />
-            <div className="hb-img-tag">RAGHUNANDHAN — SWE</div>
+            <div className="hb-img-tag">PRAVEEN — SWE</div>
           </div>
 
           <div className="hb-card hb-card--stat">
@@ -108,7 +108,7 @@ const Hero = () => {
             <span className="hb-stat-label">Years Experience</span>
           </div>
 
-          <div className="hb-card hb-card--stat hb-card--orange">
+          <div className="hb-card hb-card--stat hb-card--lime">
             <span className="hb-stat-num">40+</span>
             <span className="hb-stat-label">Projects Shipped</span>
           </div>
@@ -166,7 +166,7 @@ const About = () => (
         <div className="ab-card ab-card--intro">
           <h2 className="ab-headline">
             I engineer software that<br />
-            <span className="text-orange">moves fast</span> and<br />
+            <span className="text-lime">moves fast</span> and<br />
             <span className="text-outline">scales hard.</span>
           </h2>
           <p className="ab-body">
@@ -218,7 +218,7 @@ const projects = [
     year: '2025',
     desc: 'Enterprise CRM with AI-driven lead scoring, deal forecasting, and next-best-action recommendations.',
     size: 'large',
-    accent: '#ff4400',
+    accent: '#bef34e',
   },
   {
     index: '02',
@@ -245,7 +245,7 @@ const projects = [
     year: '2023',
     desc: 'Immersive 3D scene built with Three.js + custom GLSL shaders and physics simulation.',
     size: 'wide',
-    accent: '#ff4400',
+    accent: '#bef34e',
   },
 ];
 
@@ -298,7 +298,7 @@ const SkillsSection = () => (
         <div className="sk-intro">
           <h2 className="sk-headline">
             Precision<br />
-            <span className="text-orange">Tools.</span>
+            <span className="text-lime">Tools.</span>
           </h2>
           <p className="sk-sub">
             A curated stack built for scalability, speed, and long-term maintainability.
@@ -341,7 +341,7 @@ const Experience = () => (
       <div className="exp-layout">
         <h2 className="exp-title">
           Career<br />
-          <span className="text-orange">Timeline.</span>
+          <span className="text-lime">Timeline.</span>
         </h2>
 
         <div className="exp-list">
@@ -390,7 +390,7 @@ const Achievements = () => (
 
         <div className="ach-card ach-card--cta">
           <span className="ach-cta-text">Want to see full credentials?</span>
-          <a href="mailto:hello@raghu.dev" className="ach-link">
+          <a href="mailto:hello@praveen.dev" className="ach-link">
             Get in Touch <span className="arr">&#x2192;</span>
           </a>
         </div>
@@ -417,8 +417,8 @@ const Contact = () => (
             <span className="contact-outline">Remarkable.</span>
           </h2>
 
-          <a href="mailto:hello@raghu.dev" className="contact-email-btn">
-            hello@raghu.dev <span className="arr">&#x2197;</span>
+          <a href="mailto:hello@praveen.dev" className="contact-email-btn">
+            hello@praveen.dev <span className="arr">&#x2197;</span>
           </a>
         </div>
 
@@ -459,12 +459,12 @@ const Contact = () => (
 const Footer = () => (
   <footer className="footer">
     <div className="footer-inner">
-      <span className="footer-logo">RAGHUNANDHAN<span className="logo-dot">.</span></span>
+      <span className="footer-logo">PRAVEEN<span className="logo-dot">.</span></span>
       <span className="footer-copy">Designed and engineered with intent. 2026.</span>
       <div className="footer-links">
         <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="mailto:hello@raghu.dev">Email</a>
+        <a href="mailto:hello@praveen.dev">Email</a>
       </div>
     </div>
   </footer>
